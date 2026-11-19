@@ -1,0 +1,32 @@
+{
+  "name": "ponto-fiel",
+  "version": "1.0.0",
+  "description": "Ponto Fiel (FIEL): token ERC-20 de pontos de fidelidade da cantina do campus — mint, burn, taxa, blacklist, pausa e staking (Ethereum/Sepolia + MetaMask)",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "test:gas": "cross-env REPORT_GAS=true hardhat test",
+    "coverage": "hardhat coverage",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "verificar": "hardhat run scripts/verificar.js --network sepolia",
+    "custos": "hardhat run scripts/custos.js --network sepolia",
+    "frontend": "http-server frontend -p 5173 -c-1",
+    "exemplo": "hardhat run scripts/exemplo-local.js --network localhost"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "@openzeppelin/contracts": "5.6.1",
+    "cross-env": "^10.1.0",
+    "dotenv": "^18.0.8",
+    "hardhat": "^2.29.1",
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

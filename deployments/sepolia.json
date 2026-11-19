@@ -1,0 +1,38 @@
+{
+  "rede": "sepolia",
+  "chainId": 11155111,
+  "endereco": "0xf847a73fB60D806c8573674325Cd2D25CF691c01",
+  "bloco": 12168299,
+  "tx": "0x4d34e57b9f82aa6081e80530cc640eb06fb4d1ffc0aceea13cb2e800a4261996",
+  "dono": "0xffF8360A0497703517814AaAC40F82657b66575e",
+  "token": {
+    "nome": "Ponto Fiel",
+    "simbolo": "FIEL",
+    "supplyMaximo": "10000000",
+    "supplyInicial": "1000000"
+  },
+  "gasUsado": "15164350",
+  "precoGasGwei": "0.000000024",
+  "custoEth": "0.0000000003639444",
+  "data": "2026-11-19T12:04:36.418Z",
+  "premios": [
+    {
+      "nome": "Café expresso",
+      "custo": 500,
+      "tx": "0x0993a757285363aea61edad0670ab053ac170fa1a7a724cdc78699854e5991cd",
+      "gasUsado": "352915"
+    },
+    {
+      "nome": "Salgado + suco",
+      "custo": 800,
+      "tx": "0x9522503d707e879499f1dd7e34e8749e7df759da9adae4302f7e6366b2953245",
+      "gasUsado": "254995"
+    },
+    {
+      "nome": "Almoço completo",
+      "custo": 2500,
+      "tx": "0xea7aff024efaa79fcdd56eecb768c1e0a06efca2eb461f921657a2386ab846d3",
+      "gasUsado": "255019"
+    }
+  ]
+}

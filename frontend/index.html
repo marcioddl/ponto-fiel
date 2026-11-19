@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ponto Fiel — pontos de fidelidade da cantina</title>
+    <meta
+      name="description"
+      content="Programa de fidelidade da cantina do campus em um token ERC-20: ganhe pontos nas compras, troque por prêmios e deixe rendendo no staking."
+    />
+    <meta name="theme-color" content="#0d5c45" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23f2b526'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%230d5c45' stroke-width='2' stroke-dasharray='3 2.2'/%3E%3Cpath d='M12.5 10h8v2.6h-5.2v2.3h4.6v2.5h-4.6V22h-2.8z' fill='%230d5c45'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/estilo.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <a class="marca" href="#/cartao">
+        <svg class="marca__selo" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="#f2b526" />
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.2" />
+          <path d="M12.5 10h8v2.6h-5.2v2.3h4.6v2.5h-4.6V22h-2.8z" fill="currentColor" />
+        </svg>
+        <span class="marca__nome">Ponto Fiel</span>
+        <span class="marca__lugar">cantina do campus</span>
+      </a>
+      <nav class="abas" aria-label="Seções">
+        <a href="#/cartao" data-rota="cartao">Meu cartão</a>
+        <a href="#/premios" data-rota="premios">Prêmios</a>
+        <a href="#/staking" data-rota="staking">Staking</a>
+        <a href="#/painel" data-rota="painel">Painel</a>
+        <a href="#/cantina" data-rota="cantina">Cantina</a>
+      </nav>
+      <div class="conta" id="conta"></div>
+    </header>
+
+    <div class="faixa" id="faixa" role="status" hidden></div>
+
+    <main id="conteudo" tabindex="-1">
+      <p class="carregando">Carregando…</p>
+    </main>
+
+    <footer class="rodape" id="rodape"></footer>
+    <div class="avisos" id="avisos" aria-live="polite"></div>
+
+    <noscript>
+      <p style="padding: 2rem">Este site precisa de JavaScript para ler o token na blockchain e falar com a carteira.</p>
+    </noscript>
+  </body>
+</html>

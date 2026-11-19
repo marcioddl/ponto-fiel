@@ -1,0 +1,1300 @@
+/* Ponto Fiel — programa de fidelidade da cantina do campus.
+   Paleta da cantina: azulejo branco-esverdeado nas paredes, bandeja verde, mostarda nos
+   selos do cartão e ketchup para o que exige atenção. */
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Mono";
+  src: url("../fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --azulejo: #e7efea;
+  --junta: #d9e5de;
+  --papel: #ffffff;
+  --bandeja: #0d5c45;
+  --bandeja-escura: #093f30;
+  --bandeja-clara: #dcebe3;
+  --tinta: #17261f;
+  --suave: #4f6359;
+  --linha: #c3d3ca;
+  --mostarda: #f2b526;
+  --mostarda-clara: #fdf1d3;
+  --mostarda-texto: #7a5600;
+  --ketchup: #b3342a;
+  --ketchup-clara: #fbe9e6;
+  --verde-folha: #74b096;
+
+  --display: "Bricolage", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Atkinson Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Atkinson Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --raio: 8px;
+  --largura: 72rem;
+  --lateral: clamp(1rem, 4vw, 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--texto);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--tinta);
+  background-color: var(--azulejo);
+  /* azulejos de 4 cm da parede da cantina */
+  background-image:
+    linear-gradient(var(--junta) 1px, transparent 1px),
+    linear-gradient(90deg, var(--junta) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+  margin: 0 0 0.5rem;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-weight: 700;
+  font-stretch: 88%;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-stretch: 92%;
+}
+h3 {
+  font-size: 1.05rem;
+  font-weight: 650;
+  margin-top: 1.5rem;
+}
+p {
+  margin: 0 0 0.75rem;
+}
+a {
+  color: var(--bandeja);
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--bandeja-escura);
+}
+:focus-visible {
+  outline: 3px solid var(--bandeja);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  letter-spacing: -0.01em;
+}
+.quebra {
+  overflow-wrap: anywhere;
+}
+.discreto {
+  color: var(--suave);
+  font-size: 0.925rem;
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  background: var(--papel);
+  padding: 0.5rem 1rem;
+  border-radius: var(--raio);
+}
+.pular:focus {
+  top: 1rem;
+}
+
+/* ───────────────────────────── Topo ───────────────────────────── */
+
+.topo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 0.75rem var(--lateral);
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha);
+  position: relative;
+  z-index: 10;
+}
+
+.marca {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.6rem;
+  align-items: center;
+  justify-content: start;
+  justify-self: start;
+  text-decoration: none;
+  color: var(--bandeja);
+}
+.marca__selo {
+  grid-row: span 2;
+}
+.marca__nome {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.marca__lugar {
+  font-size: 0.8rem;
+  color: var(--suave);
+  line-height: 1.1;
+}
+
+.abas {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: center;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.abas a {
+  flex: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.abas a:hover {
+  background: var(--bandeja-clara);
+}
+.abas a[aria-current="page"] {
+  background: var(--bandeja);
+  color: var(--papel);
+}
+
+.conta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  justify-self: end;
+}
+.rede {
+  font-size: 0.8rem;
+  color: var(--suave);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  background: none;
+  font-family: inherit;
+}
+.rede--errada {
+  color: var(--ketchup);
+  border-color: var(--ketchup);
+  cursor: pointer;
+  font-weight: 600;
+}
+.selo-cantina {
+  font-size: 0.75rem;
+  background: var(--mostarda);
+  color: var(--bandeja-escura);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  font-weight: 700;
+}
+
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.4rem);
+  min-width: 16rem;
+  max-width: calc(100vw - 2rem);
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: 0.4rem;
+  box-shadow: 0 10px 30px rgb(9 63 48 / 0.16);
+  z-index: 20;
+}
+.menu p {
+  font-size: 0.85rem;
+  color: var(--suave);
+  padding: 0.4rem 0.6rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.menu button,
+.menu a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--tinta);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+.menu button:hover,
+.menu a:hover {
+  background: var(--bandeja-clara);
+}
+.menu img {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.faixa {
+  background: var(--ketchup);
+  color: var(--papel);
+  padding: 0.6rem var(--lateral);
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* ───────────────────────────── Botões ───────────────────────────── */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--raio);
+  border: 1.5px solid var(--bandeja);
+  background: var(--bandeja);
+  color: var(--papel);
+  font: 650 1rem/1.2 var(--texto);
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao:hover {
+  background: var(--bandeja-escura);
+  border-color: var(--bandeja-escura);
+  color: var(--papel);
+}
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.botao--claro {
+  background: var(--papel);
+  color: var(--bandeja);
+}
+.botao--claro:hover {
+  background: var(--bandeja-clara);
+  color: var(--bandeja-escura);
+}
+.botao--perigo {
+  background: var(--ketchup);
+  border-color: var(--ketchup);
+}
+.botao--perigo:hover {
+  background: #8f271f;
+  border-color: #8f271f;
+}
+.botao--sinal {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+}
+.botao--pequeno {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+}
+.botao--grande {
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.05rem;
+}
+.botao-texto {
+  background: none;
+  border: 0;
+  padding: 0.25rem 0;
+  font: 600 0.875rem/1.2 var(--texto);
+  color: var(--bandeja);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.botao-texto:disabled {
+  color: var(--suave);
+  cursor: not-allowed;
+}
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ───────────────────────────── Conteúdo ───────────────────────────── */
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem) var(--lateral) 3rem;
+  outline: none;
+}
+.tela {
+  display: grid;
+  gap: 1.5rem;
+}
+.carregando {
+  color: var(--suave);
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.cabecalho {
+  max-width: 44rem;
+}
+.cabecalho p {
+  color: var(--suave);
+  font-size: 1.05rem;
+}
+
+.quadro,
+.folha,
+.pedir-carteira,
+.como,
+.extrato {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  min-width: 0;
+}
+.folha--destaque {
+  border-top: 5px solid var(--mostarda);
+}
+.pedir-carteira {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+.pedir-carteira p {
+  margin: 0;
+  font-weight: 600;
+}
+.codigo-linha {
+  display: block;
+  font-family: var(--mono);
+  background: var(--azulejo);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  margin: 0 0 0.75rem;
+  overflow-x: auto;
+}
+
+.colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.alerta {
+  background: var(--ketchup-clara);
+  color: #7c231c;
+  border-left: 4px solid var(--ketchup);
+  padding: 0.6rem 0.85rem;
+  border-radius: 0 6px 6px 0;
+  font-weight: 600;
+}
+.rodape-tela {
+  margin: 0;
+}
+
+/* ───────────────────────────── Cartão fidelidade ───────────────────────────── */
+
+.mesa {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.mesa--vazia {
+  grid-template-columns: minmax(0, 40rem);
+  justify-content: center;
+}
+
+.cartao {
+  position: relative;
+  color: var(--papel);
+  background-color: var(--bandeja);
+  /* o furo do cartão, por onde passa o cordão do crachá */
+  background-image: radial-gradient(circle at calc(100% - 1.6rem) 1.6rem, var(--azulejo) 0.55rem, transparent 0.6rem);
+  border-radius: 22px;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  box-shadow: 0 1px 0 var(--bandeja-escura), 0 18px 40px -18px rgb(9 63 48 / 0.55);
+  overflow: hidden;
+}
+.cartao a {
+  color: var(--mostarda);
+}
+.cartao a:hover {
+  color: var(--papel);
+}
+.cartao :focus-visible {
+  outline-color: var(--mostarda);
+}
+.cartao__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-right: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.cartao__programa {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: 1.25rem;
+  color: var(--mostarda);
+}
+.cartao__dono {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+.cartao__rotulo {
+  font-family: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+  opacity: 0.85;
+}
+.cartao__saldo {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0 0 0.5rem;
+}
+.cartao__numero {
+  font-family: var(--display);
+  font-weight: 750;
+  font-stretch: 75%;
+  font-size: clamp(3.25rem, 2rem + 6vw, 5.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+}
+.cartao__simbolo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: 1.5rem;
+  color: var(--mostarda);
+}
+.cartao__extra {
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+.cartao__legenda {
+  font-size: 0.98rem;
+  margin: 0 0 0.4rem;
+}
+.cartao__legenda strong {
+  color: var(--mostarda);
+}
+.cartao__chamada {
+  font-size: clamp(1.6rem, 1.1rem + 2.2vw, 2.4rem);
+  font-weight: 700;
+  font-stretch: 82%;
+  max-width: 22ch;
+  margin-bottom: 1.25rem;
+}
+.cartao--vazio .botao {
+  margin-top: 1rem;
+  background: var(--mostarda);
+  border-color: var(--mostarda);
+  color: var(--bandeja-escura);
+}
+.cartao--vazio .botao:hover {
+  background: var(--papel);
+  border-color: var(--papel);
+}
+.cartao__marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+.marca-conta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  padding: 0.15rem 0.65rem;
+}
+.marca-conta--alerta {
+  background: var(--ketchup);
+}
+
+/* Selos do cartão: cada um vale 1/10 do próximo prêmio. */
+.selos {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(0.25rem, 1vw, 0.6rem);
+  list-style: none;
+  padding: 1rem 0;
+  margin: 0.75rem 0 0.75rem;
+  border-top: 1.5px dashed rgb(255 255 255 / 0.3);
+  max-width: 30rem;
+}
+.selo {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px dashed rgb(255 255 255 / 0.45);
+}
+.selo--cheio {
+  border: 0;
+  background-color: var(--mostarda);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23093f30' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9Zm11 1h1.5a2.5 2.5 0 0 1 0 5H16M8.5 4.5v2M11.5 4.5v2M14.5 4.5v2'/%3E%3C/svg%3E");
+  background-size: 62%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: rotate(-8deg);
+}
+.selo--cheio:nth-child(even) {
+  transform: rotate(6deg);
+}
+
+/* Transferência ao lado do cartão */
+.painel-lateral {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  min-width: 0;
+}
+
+/* ───────────────────────────── Formulários ───────────────────────────── */
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+.formulario > .botao {
+  justify-self: start;
+}
+.formulario--linha {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem 0.75rem;
+}
+.formulario--linha > .botao,
+.formulario--linha > .botoes {
+  margin-top: 1.85rem;
+}
+.formulario--linha > .campo {
+  min-width: 0;
+}
+.formulario--premio {
+  grid-template-columns: minmax(0, 1fr) 9rem auto;
+}
+.formulario--premio > .botao {
+  margin-top: 1.85rem;
+}
+.parametros > .formulario:last-child {
+  grid-column: 1 / -1;
+}
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.campo label {
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.campo input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio);
+  font: 1rem/1.3 var(--texto);
+  color: var(--tinta);
+  background: var(--papel);
+}
+.campo input.mono {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+}
+.campo input:hover {
+  border-color: var(--suave);
+}
+.campo input:focus-visible {
+  outline: 3px solid var(--bandeja);
+  outline-offset: 0;
+  border-color: var(--bandeja);
+  border-radius: var(--raio);
+}
+.campo input[aria-invalid="true"] {
+  border-color: var(--ketchup);
+}
+.campo input:disabled {
+  background: var(--azulejo);
+}
+.campo__dica {
+  font-size: 0.85rem;
+  color: var(--suave);
+  margin: 0;
+}
+.campo__erro {
+  font-size: 0.875rem;
+  color: var(--ketchup);
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Quantidade com o símbolo dentro do campo e o "Tudo" ao lado do rótulo */
+.campo--pontos {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "rotulo tudo"
+    "entrada entrada"
+    "dica dica"
+    "erro erro";
+  align-items: center;
+}
+.campo--pontos label {
+  grid-area: rotulo;
+}
+.campo--pontos .botao-texto {
+  grid-area: tudo;
+}
+.campo--pontos input {
+  grid-area: entrada;
+  padding-right: 3.75rem;
+  font-size: 1.15rem;
+}
+.campo--pontos .campo__sufixo {
+  grid-area: entrada;
+  justify-self: end;
+  padding-right: 0.85rem;
+  color: var(--suave);
+  font-weight: 650;
+  pointer-events: none;
+}
+.campo--pontos .campo__dica {
+  grid-area: dica;
+}
+.campo--pontos .campo__erro {
+  grid-area: erro;
+}
+
+.previa {
+  margin: 0;
+  font-size: 0.95rem;
+  background: var(--mostarda-clara);
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+.previa:empty {
+  display: none;
+}
+
+/* ───────────────────────────── Extrato e movimentações ───────────────────────────── */
+
+.movs {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.mov {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--junta);
+}
+.mov:first-child {
+  border-top: 0;
+}
+.mov__texto {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.mov__detalhe {
+  font-size: 0.875rem;
+  color: var(--suave);
+  overflow-wrap: anywhere;
+}
+.mov__valor {
+  flex: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 85%;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.mov__valor--entrada {
+  color: var(--bandeja);
+}
+.mov__valor--saida {
+  color: var(--ketchup);
+}
+.movs__vazio {
+  color: var(--suave);
+  padding: 0.5rem 0;
+}
+
+/* Como funciona (sem carteira) */
+.como {
+  max-width: 52rem;
+  justify-self: center;
+  width: 100%;
+}
+.passos {
+  margin: 0.5rem 0 1rem;
+  padding-left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.passos li::marker {
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--bandeja);
+}
+
+/* ───────────────────────────── Prêmios (quadro do cardápio) ───────────────────────────── */
+
+.quadro-cardapio {
+  background: var(--bandeja-escura);
+  color: #f4f8f5;
+  border-radius: 14px;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 10px solid #6b4b2a; /* moldura de madeira do quadro */
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 0.25);
+  max-width: 48rem;
+  width: 100%;
+  justify-self: center;
+}
+.quadro-cardapio h1 {
+  font-stretch: 78%;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.25rem);
+  color: var(--mostarda);
+  margin-bottom: 0.25rem;
+}
+.quadro-cardapio__sub {
+  color: #cfe0d6;
+}
+.quadro-cardapio__rodape {
+  color: #cfe0d6;
+  font-size: 0.9rem;
+  margin: 1.5rem 0 0;
+}
+.cardapio {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.cardapio__item {
+  display: grid;
+  grid-template-columns: auto minmax(1.5rem, 1fr) auto 7.5rem;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+.cardapio__nome {
+  font-family: var(--display);
+  font-weight: 600;
+  font-stretch: 90%;
+  font-size: 1.3rem;
+}
+.cardapio__pontilhado {
+  border-bottom: 3px dotted rgb(244 248 245 / 0.4);
+  transform: translateY(-0.3rem);
+}
+.cardapio__preco {
+  font-family: var(--display);
+  font-weight: 750;
+  font-stretch: 80%;
+  font-size: 1.45rem;
+  color: var(--mostarda);
+  white-space: nowrap;
+}
+.cardapio__preco small {
+  font-size: 0.75em;
+}
+.cardapio__acao {
+  justify-self: end;
+  text-align: right;
+}
+.cardapio__acao .botao {
+  background: var(--mostarda);
+  border-color: var(--mostarda);
+  color: var(--bandeja-escura);
+}
+.cardapio__acao .botao:hover {
+  background: var(--papel);
+  border-color: var(--papel);
+}
+.cardapio__acao .botao:focus-visible {
+  outline-color: var(--papel);
+}
+.cardapio__nota {
+  font-size: 0.85rem;
+  color: #cfe0d6;
+}
+.cardapio__vazio {
+  margin-top: 1.5rem;
+  color: #cfe0d6;
+}
+
+.comprovante-area:empty {
+  display: none;
+}
+.comprovante {
+  max-width: 30rem;
+  justify-self: center;
+  margin: 0 auto;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  padding: 1.25rem 1.5rem 1.5rem;
+  /* borda serrilhada de cupom impresso */
+  -webkit-mask: radial-gradient(circle 6px at 50% 0, transparent 98%, #000) 0 0 / 16px 51% repeat-x,
+    radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 100% / 16px 51% repeat-x;
+  mask: radial-gradient(circle 6px at 50% 0, transparent 98%, #000) 0 0 / 16px 51% repeat-x,
+    radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 100% / 16px 51% repeat-x;
+}
+.comprovante dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  margin: 0.75rem 0 1rem;
+  font-size: 0.95rem;
+}
+.comprovante dt {
+  color: var(--suave);
+}
+.comprovante dd {
+  margin: 0;
+  font-weight: 650;
+}
+
+/* ───────────────────────────── Staking ───────────────────────────── */
+
+.poupanca {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.poupanca__bloco {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border-left: 1px solid var(--linha);
+  min-width: 0;
+}
+.poupanca__bloco:first-child {
+  border-left: 0;
+}
+.poupanca__bloco h2 {
+  font-family: var(--texto);
+  font-size: 0.95rem;
+  font-weight: 650;
+  color: var(--suave);
+}
+.poupanca__bloco p {
+  margin: 0 0 0.75rem;
+  font-weight: 650;
+  color: var(--suave);
+}
+.poupanca__numero {
+  font-family: var(--display);
+  font-weight: 750;
+  font-stretch: 78%;
+  font-size: clamp(1.9rem, 1.4rem + 1.8vw, 2.6rem);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+.poupanca__bloco--rendimento {
+  background: var(--mostarda-clara);
+}
+.poupanca__bloco--rendimento .poupanca__numero {
+  color: var(--mostarda-texto);
+}
+
+/* ───────────────────────────── Painel ───────────────────────────── */
+
+.distribuicao {
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+.barra {
+  display: flex;
+  height: 2.25rem;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 1rem 0;
+  background: var(--azulejo);
+}
+.barra__fatia {
+  flex-basis: 0;
+  min-width: 0;
+}
+.barra__fatia--clientes {
+  background: var(--bandeja);
+}
+.barra__fatia--staking {
+  background: var(--mostarda);
+}
+.barra__fatia--cantina {
+  background: var(--verde-folha);
+}
+.barra__fatia--livre {
+  background: repeating-linear-gradient(135deg, var(--junta) 0 6px, var(--azulejo) 6px 12px);
+}
+.legenda {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem 1.5rem;
+}
+.legenda li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "cor nome pct" "cor valor valor";
+  column-gap: 0.6rem;
+  align-items: center;
+}
+.legenda__cor {
+  grid-area: cor;
+  width: 0.9rem;
+  height: 2.2rem;
+  border-radius: 3px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+}
+.legenda__nome {
+  grid-area: nome;
+  font-weight: 650;
+}
+.legenda__pct {
+  grid-area: pct;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+.legenda__valor {
+  grid-area: valor;
+  color: var(--suave);
+  font-size: 0.9rem;
+}
+
+.numeros {
+  margin: 0;
+}
+.numeros__linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.15rem 1rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--junta);
+}
+.numeros__linha:first-child {
+  border-top: 0;
+}
+.numeros dt {
+  font-weight: 600;
+}
+.numeros dd {
+  margin: 0;
+  text-align: right;
+  display: grid;
+}
+.numeros dd strong {
+  font-family: var(--display);
+  font-size: 1.25rem;
+  font-stretch: 85%;
+}
+.numeros dd span {
+  font-size: 0.85rem;
+  color: var(--suave);
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.45rem 1.25rem;
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+}
+.ficha dt {
+  color: var(--suave);
+}
+.ficha dd {
+  margin: 0;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.ranking {
+  margin: 0.5rem 0 0;
+  padding-left: 1.6rem;
+}
+.ranking li {
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--junta);
+}
+.ranking li:first-child {
+  border-top: 0;
+}
+.ranking li > span:last-child,
+.ranking li > a + span {
+  float: right;
+  font-weight: 650;
+}
+
+/* ───────────────────────────── Cantina ───────────────────────────── */
+
+.lista-premios,
+.lista-simples {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+.lista-premios li,
+.lista-simples li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--junta);
+}
+.lista-premios li:first-child,
+.lista-simples li:first-child {
+  border-top: 0;
+}
+.lista-premios__nome {
+  font-weight: 650;
+  flex: 1 1 10rem;
+}
+.lista-premios__custo {
+  color: var(--suave);
+  white-space: nowrap;
+}
+.lista-premios li.inativo .lista-premios__nome {
+  color: var(--suave);
+  text-decoration: line-through;
+}
+.lista-simples li > :first-child {
+  flex: 1;
+}
+.parametros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0.5rem 2rem;
+}
+.situacao {
+  font-weight: 650;
+  color: var(--bandeja);
+}
+.situacao--pausado {
+  color: var(--ketchup);
+}
+
+/* ───────────────────────────── Rodapé e avisos ───────────────────────────── */
+
+.rodape {
+  padding: 1.25rem var(--lateral) 1.75rem;
+  background: var(--papel);
+  border-top: 1px solid var(--linha);
+  font-size: 0.875rem;
+  color: var(--suave);
+  text-align: center;
+}
+.rodape p {
+  margin: 0.2rem 0;
+  overflow-wrap: anywhere;
+}
+
+.avisos {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  width: min(25rem, calc(100vw - 2rem));
+  z-index: 40;
+}
+.aviso {
+  display: grid;
+  gap: 0.2rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-left: 5px solid var(--bandeja);
+  border-radius: var(--raio);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 12px 30px -10px rgb(9 63 48 / 0.35);
+  font-size: 0.925rem;
+  overflow-wrap: anywhere;
+}
+.aviso--ok {
+  border-left-color: var(--mostarda);
+}
+.aviso--erro {
+  border-left-color: var(--ketchup);
+}
+.aviso a {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aviso {
+    animation: chegar 0.22s ease-out;
+  }
+  @keyframes chegar {
+    from {
+      transform: translateY(0.5rem);
+      opacity: 0;
+    }
+  }
+}
+
+/* ───────────────────────────── Telas menores ───────────────────────────── */
+
+@media (max-width: 960px) {
+  .topo {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .abas {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: flex-start;
+    margin: 0 calc(var(--lateral) * -1);
+    padding: 0 var(--lateral);
+  }
+  .mesa {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .marca__lugar,
+  .rede {
+    display: none;
+  }
+  .marca__selo {
+    grid-row: auto;
+  }
+  .abas a {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.9rem;
+  }
+  .formulario--premio {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+  }
+  .formulario--premio > .botao {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    justify-self: start;
+  }
+  .poupanca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .poupanca__bloco {
+    border-left: 0;
+    border-top: 1px solid var(--linha);
+  }
+  .poupanca__bloco:first-child {
+    border-top: 0;
+  }
+  .cardapio__item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "nome preco" "acao acao";
+    row-gap: 0.35rem;
+  }
+  .cardapio__nome {
+    grid-area: nome;
+  }
+  .cardapio__pontilhado {
+    display: none;
+  }
+  .cardapio__preco {
+    grid-area: preco;
+  }
+  .cardapio__acao {
+    grid-area: acao;
+    justify-self: start;
+    text-align: left;
+  }
+  .quadro-cardapio {
+    border-width: 6px;
+  }
+  .formulario--linha {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formulario--linha > .botao,
+  .formulario--linha > .botoes {
+    margin-top: 0;
+    justify-self: start;
+  }
+  .ficha {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 1rem;
+  }
+  .ficha dd {
+    margin-bottom: 0.5rem;
+  }
+}

@@ -1,0 +1,13 @@
+node_modules/
+.env
+
+# gerados pelo Hardhat
+cache/
+artifacts/
+typechain-types/
+coverage/
+coverage.json
+gasReporterOutput.json
+
+# deploys na rede local mudam a cada reinício do nó
+deployments/localhost.json
