@@ -12,12 +12,34 @@ const hre = require("hardhat");
 const { lerImplantacao } = require("./lib/implantacoes");
 
 const BLOCOS_POR_CONSULTA = 5_000; // RPCs públicos limitam o intervalo de getLogs
+// Alguns nós do RPC público já apagaram logs e recibos antigos ("pruned history unavailable"
+// ou recibo vazio). Nesses casos a consulta é repetida nestes RPCs, que guardam o histórico.
+const RPCS_HISTORICO = { sepolia: ["https://sepolia.gateway.tenderly.co"] };
 
 async function main() {
   const { ethers, network } = hre;
   const dados = lerImplantacao(network.name);
   const token = await ethers.getContractAt("PontoFiel", dados.endereco);
   const provedor = ethers.provider;
+  const { chainId } = await provedor.getNetwork();
+  const provedores = [
+    provedor,
+    ...(RPCS_HISTORICO[network.name] ?? []).map(
+      (url) => new ethers.JsonRpcProvider(url, Number(chainId), { staticNetwork: true })
+    ),
+  ];
+  const doHistorico = async (consulta) => {
+    let ultimoErro = new Error("Nenhum RPC devolveu o histórico do token.");
+    for (const p of provedores) {
+      try {
+        const resultado = await consulta(p);
+        if (resultado != null) return resultado;
+      } catch (erro) {
+        ultimoErro = erro;
+      }
+    }
+    throw ultimoErro;
+  };
   const ultimo = await provedor.getBlockNumber();
   const fmt = (n) => Number(n).toLocaleString("pt-BR");
 
@@ -27,7 +49,7 @@ async function main() {
   const hashes = new Set();
   for (let de = dados.bloco; de <= ultimo; de += BLOCOS_POR_CONSULTA) {
     const ate = Math.min(de + BLOCOS_POR_CONSULTA - 1, ultimo);
-    const logs = await provedor.getLogs({ address: dados.endereco, fromBlock: de, toBlock: ate });
+    const logs = await doHistorico((p) => p.getLogs({ address: dados.endereco, fromBlock: de, toBlock: ate }));
     for (const log of logs) hashes.add(log.transactionHash);
   }
   hashes.delete(dados.tx);
@@ -43,7 +65,10 @@ async function main() {
     },
   ];
   for (const hash of hashes) {
-    const [tx, recibo] = await Promise.all([provedor.getTransaction(hash), provedor.getTransactionReceipt(hash)]);
+    const [tx, recibo] = await Promise.all([
+      doHistorico((p) => p.getTransaction(hash)),
+      doHistorico((p) => p.getTransactionReceipt(hash)),
+    ]);
     if (tx.to?.toLowerCase() !== dados.endereco.toLowerCase()) continue;
     const chamada = token.interface.parseTransaction({ data: tx.data, value: tx.value });
     linhas.push({

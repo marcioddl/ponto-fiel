@@ -9,6 +9,9 @@ export const REDES = {
     // RPC público usado só para LEITURA (consultas não precisam de carteira).
     // Se ele sair do ar, troque por outro (ex.: https://sepolia.drpc.org) ou pelo seu da Alchemy/Infura.
     rpc: "https://ethereum-sepolia-rpc.publicnode.com",
+    // RPCs do HISTÓRICO (eventos antigos e horário dos blocos), tentados em ordem. Alguns nós
+    // do RPC acima já apagam logs com mais de alguns dias ("pruned history unavailable").
+    rpcsHistorico: ["https://sepolia.gateway.tenderly.co", "https://ethereum-sepolia-rpc.publicnode.com"],
     explorador: "https://sepolia.etherscan.io",
     paraCarteira: {
       chainName: "Sepolia",

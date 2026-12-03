@@ -1,11 +1,33 @@
 // Histórico do token lido dos eventos (logs) da blockchain: extrato de cada conta,
 // movimentações recentes e os números do painel. Nada disso fica guardado no contrato;
 // os eventos são a "memória barata" da Ethereum.
-import { ZeroAddress } from "../vendor/ethers.min.js";
-import { IMPLANTACAO } from "./config.js";
+import { JsonRpcProvider, Network, ZeroAddress } from "../vendor/ethers.min.js";
+import { IMPLANTACAO, REDE } from "./config.js";
 import { contrato, leitor } from "./contrato.js";
 
 const BLOCOS_POR_CONSULTA = 9_000; // RPCs públicos limitam o intervalo de eth_getLogs
+
+// Alguns nós de RPC público já apagaram o histórico antigo ("pruned history unavailable").
+// Cada consulta ao histórico tenta os RPCs da rede em ordem, começando pelo último que funcionou.
+const historico = (REDE.rpcsHistorico ?? [REDE.rpc]).map(
+  (url) => new JsonRpcProvider(url, Network.from(REDE.chainId), { staticNetwork: true })
+);
+let preferido = 0;
+
+async function doHistorico(consulta) {
+  let ultimoErro;
+  for (let i = 0; i < historico.length; i++) {
+    const indice = (preferido + i) % historico.length;
+    try {
+      const resultado = await consulta(historico[indice]);
+      preferido = indice;
+      return resultado;
+    } catch (erro) {
+      ultimoErro = erro;
+    }
+  }
+  throw ultimoErro;
+}
 
 const cache = { ate: null, eventos: [] };
 const horarios = new Map(); // bloco -> timestamp
@@ -25,7 +47,7 @@ async function buscarNovos() {
   const novos = [];
   for (let de = inicio; de <= ultimo; de += BLOCOS_POR_CONSULTA) {
     const ate = Math.min(de + BLOCOS_POR_CONSULTA - 1, ultimo);
-    const logs = await leitor.getLogs({ address: IMPLANTACAO.endereco, fromBlock: de, toBlock: ate });
+    const logs = await doHistorico((rpc) => rpc.getLogs({ address: IMPLANTACAO.endereco, fromBlock: de, toBlock: ate }));
     for (const log of logs) {
       let evento = null;
       try {
@@ -48,7 +70,7 @@ export async function horarioDos(blocos) {
   const faltando = [...new Set(blocos)].filter((b) => !horarios.has(b));
   await Promise.all(
     faltando.map(async (b) => {
-      const bloco = await leitor.getBlock(b);
+      const bloco = await doHistorico((rpc) => rpc.getBlock(b));
       horarios.set(b, bloco?.timestamp ?? null);
     })
   );
